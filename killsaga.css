@@ -13,6 +13,95 @@
     overflow: hidden;
 }
 
+/* ANIMATED FLAMES */
+.killsaga-table::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+
+    bottom: -30px;
+    left: -10%;
+    width: 120%;
+    height: 260px;
+
+    background:
+        radial-gradient(ellipse at 15% 100%,
+            rgba(190, 35, 12, .65), transparent 65%),
+        radial-gradient(ellipse at 40% 100%,
+            rgba(255, 105, 25, .55), transparent 60%),
+        radial-gradient(ellipse at 70% 100%,
+            rgba(150, 15, 8, .65), transparent 65%),
+        radial-gradient(ellipse at 90% 100%,
+            rgba(220, 75, 15, .5), transparent 60%);
+
+    filter: blur(13px);
+    opacity: .8;
+    animation: flame-glow 4s ease-in-out infinite alternate;
+}
+
+/* RISING WISPS */
+.killsaga-table::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+
+    bottom: -15px;
+    left: 0;
+    width: 100%;
+    height: 230px;
+
+    background:
+        repeating-linear-gradient(
+            105deg,
+            transparent 0%,
+            rgba(170, 35, 12, .18) 3%,
+            transparent 7%,
+            rgba(255, 110, 25, .15) 10%,
+            transparent 15%
+        );
+
+    mask-image: linear-gradient(
+        to top,
+        black 0%,
+        rgba(0,0,0,.7) 35%,
+        transparent 100%
+    );
+
+    -webkit-mask-image: linear-gradient(
+        to top,
+        black 0%,
+        rgba(0,0,0,.7) 35%,
+        transparent 100%
+    );
+
+    filter: blur(8px);
+    animation: flame-rise 7s ease-in-out infinite alternate;
+}
+
+@keyframes flame-glow {
+    0% {
+        transform: translateY(8px) scaleX(.96);
+        opacity: .55;
+    }
+    100% {
+        transform: translateY(-15px) scaleX(1.05);
+        opacity: .9;
+    }
+}
+
+@keyframes flame-rise {
+    0% {
+        transform: translateY(15px) skewX(-3deg);
+        opacity: .35;
+    }
+    100% {
+        transform: translateY(-35px) skewX(3deg);
+        opacity: .8;
+    }
+}
+
 /* FLOATING CHARACTER IMAGE */
 .killsaga-image {
     float: left;
