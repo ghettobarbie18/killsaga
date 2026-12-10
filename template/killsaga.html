@@ -20,8 +20,18 @@
     overflow: hidden;
 }
 
-/* RED FLICKERING EMBERS */
-.killsaga-table .embers {
+/* TEXT BOX ONLY */
+.text-box {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 20px;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+/* EMBER LAYER */
+.embers {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -29,63 +39,49 @@
     overflow: hidden;
 }
 
-.killsaga-table .embers::before,
-.killsaga-table .embers::after {
+.embers::before,
+.embers::after {
     content: "";
     position: absolute;
-    bottom: -20px;
+    bottom: -30px;
     left: 0;
     width: 100%;
-    height: 65%;
+    height: 100%;
 
     background-image:
-        radial-gradient(circle, #ff4b32 1px, transparent 2px),
-        radial-gradient(circle, #b91d16 1.5px, transparent 3px),
-        radial-gradient(circle, #ff8a54 1px, transparent 2px),
-        radial-gradient(circle, #8d100c 2px, transparent 3px),
-        radial-gradient(circle, #ff3825 1px, transparent 2px);
+        radial-gradient(circle, #ff3926 1px, transparent 2px),
+        radial-gradient(circle, #a8140d 1.5px, transparent 3px),
+        radial-gradient(circle, #ff7040 1px, transparent 2px),
+        radial-gradient(circle, #d32917 2px, transparent 3px);
 
     background-size:
-        73px 89px,
-        113px 127px,
-        97px 103px,
-        137px 149px,
-        61px 117px;
+        65px 75px,
+        105px 115px,
+        85px 95px,
+        125px 135px;
 
-    background-position:
-        0 0,
-        30px 40px,
-        60px 15px,
-        90px 70px,
-        15px 100px;
-
-    animation: ember-rise 8s linear infinite;
-    opacity: .8;
+    animation: ember-flicker 7s linear infinite;
+    opacity: 0;
 }
 
-.killsaga-table .embers::after {
-    animation: ember-rise 12s linear infinite;
-    animation-delay: -5s;
+.embers::after {
+    animation-delay: -3.5s;
     filter: blur(1px);
-    opacity: .5;
 }
 
-@keyframes ember-rise {
+@keyframes ember-flicker {
     0% {
-        transform: translateY(20px);
+        transform: translateY(40px);
         opacity: 0;
     }
-
-    15% {
+    20% {
         opacity: .8;
     }
-
-    75% {
-        opacity: .6;
+    70% {
+        opacity: .5;
     }
-
     100% {
-        transform: translateY(-180px);
+        transform: translateY(-100%);
         opacity: 0;
     }
 }
@@ -117,7 +113,8 @@
 
 <body>
 <div class="killsaga-table">
-<div class="embers"></div>
+<div class="text-box">
+        <div class="embers"></div>
     <img 
         src="https://i.imgur.com/K30xl7l.png"
         class="killsaga-image"
@@ -134,7 +131,7 @@ Ex fugiat quas id aute illum duis. Animi blanditiis blanditiis enim dignissimos 
 <p>
 Fuga id quod dolor incididunt qui harum. Est eum corrupti nulla officia qui nulla aliquip eiusmod. Non anim molestias cum consequat magna nostrud quis.
     </div>
-
+</div>
 </div>
 </body>
 </html>
