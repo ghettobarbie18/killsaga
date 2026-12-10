@@ -20,6 +20,95 @@
     overflow: hidden;
 }
 
+/* ANIMATED FLAMES */
+.killsaga-table::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+
+    bottom: -30px;
+    left: -10%;
+    width: 120%;
+    height: 260px;
+
+    background:
+        radial-gradient(ellipse at 15% 100%,
+            rgba(190, 35, 12, .65), transparent 65%),
+        radial-gradient(ellipse at 40% 100%,
+            rgba(255, 105, 25, .55), transparent 60%),
+        radial-gradient(ellipse at 70% 100%,
+            rgba(150, 15, 8, .65), transparent 65%),
+        radial-gradient(ellipse at 90% 100%,
+            rgba(220, 75, 15, .5), transparent 60%);
+
+    filter: blur(13px);
+    opacity: .8;
+    animation: flame-glow 4s ease-in-out infinite alternate;
+}
+
+/* RISING WISPS */
+.killsaga-table::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+
+    bottom: -15px;
+    left: 0;
+    width: 100%;
+    height: 230px;
+
+    background:
+        repeating-linear-gradient(
+            105deg,
+            transparent 0%,
+            rgba(170, 35, 12, .18) 3%,
+            transparent 7%,
+            rgba(255, 110, 25, .15) 10%,
+            transparent 15%
+        );
+
+    mask-image: linear-gradient(
+        to top,
+        black 0%,
+        rgba(0,0,0,.7) 35%,
+        transparent 100%
+    );
+
+    -webkit-mask-image: linear-gradient(
+        to top,
+        black 0%,
+        rgba(0,0,0,.7) 35%,
+        transparent 100%
+    );
+
+    filter: blur(8px);
+    animation: flame-rise 7s ease-in-out infinite alternate;
+}
+
+@keyframes flame-glow {
+    0% {
+        transform: translateY(8px) scaleX(.96);
+        opacity: .55;
+    }
+    100% {
+        transform: translateY(-15px) scaleX(1.05);
+        opacity: .9;
+    }
+}
+
+@keyframes flame-rise {
+    0% {
+        transform: translateY(15px) skewX(-3deg);
+        opacity: .35;
+    }
+    100% {
+        transform: translateY(-35px) skewX(3deg);
+        opacity: .8;
+    }
+}
+
 /* FLOATING CHARACTER IMAGE */
 .killsaga-image {
     float: left;
@@ -54,22 +143,15 @@
         alt="killsaga">
 
     <div class="killsaga-text">
+Lorem ipsum dolor sit amet consectetur adipiscing elit. Incididunt placeat atque labore sed quo facilis est sunt at sunt dolore molestias. Fugiat et ipsum nam id fuga adipiscing. Id officia dolorem esse nostrud esse tempor est eligendi voluptas voluptas harum voluptas.
 
-        Your text begins here. The text will naturally flow
-        around the right side of the image before continuing
-        underneath it once it reaches the bottom of the image.
+Vel possimus deleniti maxime at ut. Similique rerum est possimus reprehenderit atque et quod similique temporibus. Cillum soluta sed velit velit dignissimos dolor quibusdam dolor. Repellendus id quis placeat sint ut dolore culpa culpa. Blanditiis voluptatum officia odio irure dolor.
 
-        <br><br>
+Libero temporibus provident eiusmod esse et accusamus. Deleniti autem cillum cupiditate at cupiditate excepteur enim. Id quis possimus tempor fugiat qui pariatur officia eiusmod. Id et eiusmod libero id nobis dolorem quis temporibus.
 
-        Continue writing your paragraphs here. Everything
-        remains justified, creating a clean and continuous
-        posting table without interrupting the flow of text.
+Ex fugiat quas id aute illum duis. Animi blanditiis blanditiis enim dignissimos similique eu optio. Laborum nihil magna adipiscing eum tempore quo fuga omnis cupidatat anim. In quidem et est fuga cupidatat nulla voluptas qui. Excepteur tempor nulla voluptate anim sint exercitation adipiscing consequat.
 
-        <br><br>
-
-        Additional paragraphs will continue beneath the
-        image and occupy the full width of the table.
-
+Fuga id quod dolor incididunt qui harum. Est eum corrupti nulla officia qui nulla aliquip eiusmod. Non anim molestias cum consequat magna nostrud quis.
     </div>
 
 </div>
