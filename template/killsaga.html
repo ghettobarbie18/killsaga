@@ -20,92 +20,73 @@
     overflow: hidden;
 }
 
-/* ANIMATED FLAMES */
-.killsaga-table::before {
-    content: "";
+/* RED FLICKERING EMBERS */
+.killsaga-table .embers {
     position: absolute;
+    inset: 0;
     z-index: -1;
     pointer-events: none;
-
-    bottom: -30px;
-    left: -10%;
-    width: 120%;
-    height: 260px;
-
-    background:
-        radial-gradient(ellipse at 15% 100%,
-            rgba(190, 35, 12, .65), transparent 65%),
-        radial-gradient(ellipse at 40% 100%,
-            rgba(255, 105, 25, .55), transparent 60%),
-        radial-gradient(ellipse at 70% 100%,
-            rgba(150, 15, 8, .65), transparent 65%),
-        radial-gradient(ellipse at 90% 100%,
-            rgba(220, 75, 15, .5), transparent 60%);
-
-    filter: blur(13px);
-    opacity: .8;
-    animation: flame-glow 4s ease-in-out infinite alternate;
+    overflow: hidden;
 }
 
-/* RISING WISPS */
-.killsaga-table::after {
+.killsaga-table .embers::before,
+.killsaga-table .embers::after {
     content: "";
     position: absolute;
-    z-index: -1;
-    pointer-events: none;
-
-    bottom: -15px;
+    bottom: -20px;
     left: 0;
     width: 100%;
-    height: 230px;
+    height: 65%;
 
-    background:
-        repeating-linear-gradient(
-            105deg,
-            transparent 0%,
-            rgba(170, 35, 12, .18) 3%,
-            transparent 7%,
-            rgba(255, 110, 25, .15) 10%,
-            transparent 15%
-        );
+    background-image:
+        radial-gradient(circle, #ff4b32 1px, transparent 2px),
+        radial-gradient(circle, #b91d16 1.5px, transparent 3px),
+        radial-gradient(circle, #ff8a54 1px, transparent 2px),
+        radial-gradient(circle, #8d100c 2px, transparent 3px),
+        radial-gradient(circle, #ff3825 1px, transparent 2px);
 
-    mask-image: linear-gradient(
-        to top,
-        black 0%,
-        rgba(0,0,0,.7) 35%,
-        transparent 100%
-    );
+    background-size:
+        73px 89px,
+        113px 127px,
+        97px 103px,
+        137px 149px,
+        61px 117px;
 
-    -webkit-mask-image: linear-gradient(
-        to top,
-        black 0%,
-        rgba(0,0,0,.7) 35%,
-        transparent 100%
-    );
+    background-position:
+        0 0,
+        30px 40px,
+        60px 15px,
+        90px 70px,
+        15px 100px;
 
-    filter: blur(8px);
-    animation: flame-rise 7s ease-in-out infinite alternate;
+    animation: ember-rise 8s linear infinite;
+    opacity: .8;
 }
 
-@keyframes flame-glow {
-    0% {
-        transform: translateY(8px) scaleX(.96);
-        opacity: .55;
-    }
-    100% {
-        transform: translateY(-15px) scaleX(1.05);
-        opacity: .9;
-    }
+.killsaga-table .embers::after {
+    animation: ember-rise 12s linear infinite;
+    animation-delay: -5s;
+    filter: blur(1px);
+    opacity: .5;
 }
 
-@keyframes flame-rise {
+@keyframes ember-rise {
     0% {
-        transform: translateY(15px) skewX(-3deg);
-        opacity: .35;
+        transform: translateY(20px);
+        opacity: 0;
     }
-    100% {
-        transform: translateY(-35px) skewX(3deg);
+
+    15% {
         opacity: .8;
+    }
+
+    75% {
+        opacity: .6;
+    }
+
+    100% {
+        transform: translateY(-180px);
+        opacity: 0;
     }
 }
 
@@ -136,7 +117,7 @@
 
 <body>
 <div class="killsaga-table">
-
+<div class="embers"></div>
     <img 
         src="https://i.imgur.com/K30xl7l.png"
         class="killsaga-image"
