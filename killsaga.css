@@ -1,0 +1,37 @@
+.killsaga-table {
+    width: 650px;
+    max-width: 100%;
+    margin: 30px auto;
+    padding: 25px;
+    box-sizing: border-box;
+    background: transparent;
+    color: #c5c2b2;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: justify;
+    overflow: hidden;
+}
+
+/* FLOATING CHARACTER IMAGE */
+.killsaga-image {
+    float: left;
+    width: 230px;
+    max-width: 48%;
+    height: auto;
+    margin: 0 20px 12px 0;
+    background: transparent;
+    object-fit: contain;
+}
+
+/* TEXT */
+.killsaga-text {
+    text-align: justify;
+}
+
+/* CLEAR FLOAT */
+.killsaga-table::after {
+    content: "";
+    display: block;
+    clear: both;
+}
