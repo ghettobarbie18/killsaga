@@ -109,23 +109,19 @@
     margin: 0 20px 12px 0;
     background: transparent;
     object-fit: contain;
-    animation: pulse 3s infinite;
+    filter:
+        drop-shadow(0 0 5px rgba(180, 20, 25, .45))
+        drop-shadow(0 0 12px rgba(150, 0, 15, .3));
+
+    transition: filter .6s ease;
 }
 
-@keyframes pulse {
-    0% {
-        box-shadow: 0 0 5px #E00000;
-    }
-
-    50% {
-        box-shadow: 0 0 30px #8D9059;
-    }
-
-    100% {
-        box-shadow: 0 0 5px #3C4D3E;
-    }
-}
-
+/* HOVER GLOW */
+.killsaga-image:hover {
+    filter:
+        drop-shadow(0 0 7px rgba(220, 35, 40, .7))
+        drop-shadow(0 0 18px rgba(170, 0, 20, .55))
+        drop-shadow(0 0 28px rgba(110, 0, 10, .3));
 }
 
 /* TEXT */
