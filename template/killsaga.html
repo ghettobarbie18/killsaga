@@ -51,8 +51,8 @@
 );
 }
 
-/* ENCHANTED DUST */
-.enchanted-dust {
+/* FALLING ASH */
+.falling-ash {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -60,20 +60,20 @@
     overflow: hidden;
 }
 
-/* FLOATING PARTICLES */
-.enchanted-dust::before,
-.enchanted-dust::after {
+/* ASH PARTICLES */
+.falling-ash::before,
+.falling-ash::after {
     content: "";
     position: absolute;
-    inset: -20% 0;
+    inset: -100% 0 0;
 
     background-image:
-        radial-gradient(circle, rgba(210, 225, 155, .95) 1px, transparent 2px),
-        radial-gradient(circle, rgba(145, 175, 95, .85) 1.5px, transparent 2.5px),
-        radial-gradient(circle, rgba(220, 195, 125, .8) 1px, transparent 2px),
-        radial-gradient(circle, rgba(175, 195, 125, .7) .8px, transparent 1.8px),
-        radial-gradient(circle, rgba(230, 225, 180, .75) 1px, transparent 2px),
-        radial-gradient(circle, rgba(105, 135, 70, .8) 1.2px, transparent 2px);
+        radial-gradient(circle, rgba(175, 180, 160, .75) 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(105, 115, 90, .8) 1.2px, transparent 2px),
+        radial-gradient(circle, rgba(205, 195, 165, .55) .8px, transparent 1.6px),
+        radial-gradient(circle, rgba(125, 130, 115, .7) 1px, transparent 2px),
+        radial-gradient(circle, rgba(155, 165, 125, .65) .7px, transparent 1.5px),
+        radial-gradient(circle, rgba(90, 100, 80, .7) 1px, transparent 1.8px);
 
     background-size:
         113px 137px,
@@ -91,11 +91,11 @@
         150px 45px,
         85px 170px;
 
-    animation: enchanted-drift 16s linear infinite;
+    animation: ash-fall 18s linear infinite;
 }
 
-/* SECOND PARTICLE LAYER */
-.enchanted-dust::after {
+/* SECOND LAYER */
+.falling-ash::after {
     background-size:
         157px 173px,
         193px 137px,
@@ -112,34 +112,35 @@
         45px 20px,
         180px 95px;
 
-    animation: enchanted-drift 23s linear infinite;
-    animation-delay: -11s;
-    filter: blur(.6px);
-    opacity: .65;
+    animation: ash-fall 26s linear infinite;
+    animation-delay: -13s;
+    filter: blur(.5px);
+    opacity: .6;
 }
 
-/* FLOATING MOVEMENT */
-@keyframes enchanted-drift {
+/* FALLING MOVEMENT */
+@keyframes ash-fall {
     0% {
-        transform: translate3d(0, 15%, 0);
+        transform: translate3d(0, -10%, 0);
         opacity: 0;
     }
 
-    15% {
-        opacity: .65;
+    10% {
+        opacity: .7;
     }
 
-    50% {
-        transform: translate3d(12px, -5%, 0);
-        opacity: .9;
+    45% {
+        transform: translate3d(12px, 35%, 0);
+        opacity: .8;
     }
 
-    80% {
-        opacity: .45;
+    75% {
+        transform: translate3d(-8px, 75%, 0);
+        opacity: .5;
     }
 
     100% {
-        transform: translate3d(-8px, -25%, 0);
+        transform: translate3d(5px, 110%, 0);
         opacity: 0;
     }
 }
@@ -256,7 +257,7 @@
         KILLSAGA
     </div>
 <div class="text-box">
-        <div class="enchanted-dust"></div>
+        <div class="falling-ash"></div>
     <img 
         src="https://i.imgur.com/K30xl7l.png"
         class="killsaga-image"
