@@ -177,20 +177,45 @@
 .saga-title {
     width: 100%;
     margin: auto;
+    top: 20px;
     padding: 2px 0 5px;
     box-sizing: border-box;
     font-family: "Nosifer", sans-serif;
     font-weight: 400;
     font-style: normal;
-    font-size: 50px;
-    font-weight: normal;
+    font-size: 70px;
     letter-spacing: 5px;
     text-align: center;
     text-transform: uppercase;
-    color: #899765;
-    text-shadow:
-        0 0 5px rgba(100, 120, 55, .4),
-        0 0 15px rgba(65, 85, 35, .3);
+    background: linear-gradient(
+        110deg,
+        #53613b,
+        #899765,
+        #c1c99a,
+        #e0dfb5,
+        #899765,
+        #53613b
+    );
+    background-size: 300% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 0 5px rgba(100, 120, 55, .4))
+            drop-shadow(0 0 12px rgba(65, 85, 35, .3));
+    animation: saga-title-shimmer 7s ease-in-out infinite;
+}
+
+@keyframes saga-title-shimmer {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 /* CLEAR FLOAT */
