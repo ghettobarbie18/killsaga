@@ -51,96 +51,139 @@
 );
 }
 
-/* FALLING ASH */
+/* =================================
+   EERIE FALLING ASH
+================================= */
+
 .falling-ash {
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
     overflow: hidden;
+    opacity: .85;
 }
 
-/* ASH PARTICLES */
-.falling-ash::before,
+/* FINE ASH PARTICLES */
+.falling-ash::before {
+    content: "";
+    position: absolute;
+    inset: -100% -5% 0;
+
+    background-image:
+        radial-gradient(ellipse, rgba(190, 195, 175, .55) .6px, transparent 1.5px),
+        radial-gradient(ellipse, rgba(115, 130, 95, .6) 1px, transparent 2px),
+        radial-gradient(ellipse, rgba(155, 160, 145, .4) .7px, transparent 1.6px),
+        radial-gradient(ellipse, rgba(210, 205, 180, .5) 1px, transparent 2px),
+        radial-gradient(ellipse, rgba(85, 100, 75, .65) 1.2px, transparent 2px),
+        radial-gradient(ellipse, rgba(165, 180, 130, .45) .8px, transparent 1.8px);
+
+    background-size:
+        97px 113px,
+        173px 191px,
+        137px 157px,
+        223px 207px,
+        151px 179px,
+        191px 137px;
+
+    background-position:
+        15px 35px,
+        75px 110px,
+        130px 25px,
+        45px 160px,
+        180px 75px,
+        95px 190px;
+
+    animation: ash-descent 42s linear infinite;
+}
+
+/* LARGER GHOSTLY ASH FRAGMENTS */
 .falling-ash::after {
     content: "";
     position: absolute;
-    inset: -100% 0 0;
+    inset: -100% -5% 0;
 
     background-image:
-        radial-gradient(circle, rgba(175, 180, 160, .75) 1px, transparent 1.8px),
-        radial-gradient(circle, rgba(105, 115, 90, .8) 1.2px, transparent 2px),
-        radial-gradient(circle, rgba(205, 195, 165, .55) .8px, transparent 1.6px),
-        radial-gradient(circle, rgba(125, 130, 115, .7) 1px, transparent 2px),
-        radial-gradient(circle, rgba(155, 165, 125, .65) .7px, transparent 1.5px),
-        radial-gradient(circle, rgba(90, 100, 80, .7) 1px, transparent 1.8px);
+        radial-gradient(ellipse, rgba(190, 205, 145, .85) 1.5px, transparent 3px),
+        radial-gradient(ellipse, rgba(135, 155, 105, .75) 2px, transparent 3.5px),
+        radial-gradient(ellipse, rgba(205, 195, 165, .65) 1.4px, transparent 3px),
+        radial-gradient(ellipse, rgba(105, 125, 80, .7) 2px, transparent 4px),
+        radial-gradient(ellipse, rgba(180, 190, 145, .6) 1px, transparent 2.5px);
 
     background-size:
-        113px 137px,
-        173px 151px,
-        197px 183px,
-        137px 167px,
-        223px 191px,
-        157px 213px;
+        257px 293px,
+        337px 257px,
+        297px 347px,
+        383px 311px,
+        217px 367px;
 
     background-position:
-        12px 30px,
-        65px 90px,
-        110px 15px,
-        35px 120px,
-        150px 45px,
-        85px 170px;
+        50px 80px,
+        180px 130px,
+        100px 240px,
+        250px 50px,
+        30px 300px;
 
-    animation: ash-fall 18s linear infinite;
+    filter: blur(.7px);
+
+    animation: ash-drift 55s linear infinite;
+    animation-delay: -27s;
 }
 
-/* SECOND LAYER */
-.falling-ash::after {
-    background-size:
-        157px 173px,
-        193px 137px,
-        127px 197px,
-        211px 157px,
-        167px 223px,
-        139px 181px;
-
-    background-position:
-        75px 110px,
-        25px 45px,
-        135px 80px,
-        90px 150px,
-        45px 20px,
-        180px 95px;
-
-    animation: ash-fall 26s linear infinite;
-    animation-delay: -13s;
-    filter: blur(.5px);
-    opacity: .6;
-}
-
-/* FALLING MOVEMENT */
-@keyframes ash-fall {
+/* SLOW DESCENDING MOVEMENT */
+@keyframes ash-descent {
     0% {
-        transform: translate3d(0, -10%, 0);
+        transform: translate3d(0, -5%, 0);
         opacity: 0;
     }
 
-    10% {
-        opacity: .7;
+    12% {
+        opacity: .65;
     }
 
-    45% {
-        transform: translate3d(12px, 35%, 0);
+    35% {
+        transform: translate3d(9px, 30%, 0);
         opacity: .8;
     }
 
-    75% {
-        transform: translate3d(-8px, 75%, 0);
-        opacity: .5;
+    65% {
+        transform: translate3d(-12px, 65%, 0);
+        opacity: .65;
+    }
+
+    85% {
+        opacity: .4;
     }
 
     100% {
-        transform: translate3d(5px, 110%, 0);
+        transform: translate3d(8px, 110%, 0);
+        opacity: 0;
+    }
+}
+
+/* SLOWER, HEAVIER FRAGMENTS */
+@keyframes ash-drift {
+    0% {
+        transform: translate3d(0, -5%, 0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .5;
+    }
+
+    40% {
+        transform: translate3d(-14px, 35%, 0);
+        opacity: .85;
+    }
+
+    70% {
+        transform: translate3d(12px, 75%, 0);
+        opacity: .65;
+    }
+
+    100% {
+        transform: translate3d(-5px, 110%, 0);
         opacity: 0;
     }
 }
