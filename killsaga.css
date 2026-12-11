@@ -42,129 +42,124 @@
 }
 
 /* =================================
-   BLOOD DRIPPING EFFECT
+   REALISTIC BLOOD DRIPS
 ================================= */
 
 .blood-drip {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     z-index: -1;
     pointer-events: none;
     overflow: hidden;
 }
 
-/* BLOOD ALONG THE TOP EDGE */
-.blood-drip::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 35px;
-
-    background:
-        radial-gradient(ellipse at 12% 0%, #650b12 0%, #8e101b 55%, transparent 70%),
-        radial-gradient(ellipse at 38% 0%, #790c16 0%, #a31824 55%, transparent 72%),
-        radial-gradient(ellipse at 67% 0%, #650a13 0%, #90101d 55%, transparent 70%),
-        radial-gradient(ellipse at 89% 0%, #790c16 0%, #a31824 55%, transparent 72%);
-
-    opacity: .8;
-}
-
-/* INDIVIDUAL BLOOD DROPS */
+/* INDIVIDUAL BLOOD TRAILS */
 .blood-drip span {
     position: absolute;
-    top: -5px;
-    width: 9px;
-    height: 25px;
+    top: -100px;
+    width: 5px;
+    height: 100px;
 
     background: linear-gradient(
         to right,
-        #51070d,
-        #a51420 45%,
-        #650710
+        #3c050a,
+        #810d18 45%,
+        #4b070d
     );
 
     border-radius: 0 0 50% 50%;
 
     box-shadow:
-        0 0 5px rgba(125, 5, 15, .45),
-        inset 1px 0 2px rgba(220, 65, 65, .3);
+        0 0 3px rgba(105, 5, 15, .35),
+        1px 0 2px rgba(180, 35, 45, .25);
 
-    transform-origin: top center;
-    animation: blood-fall 8s ease-in-out infinite;
+    animation: blood-trail 14s linear infinite;
 }
 
-/* VARYING DROPLET SHAPES AND POSITIONS */
+/* DROPLET SHAPES */
+.blood-drip span::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 9px;
+    height: 12px;
+
+    transform: translateX(-50%);
+
+    background: #760b15;
+    border-radius: 50% 50% 55% 55%;
+
+    box-shadow: 0 0 4px rgba(110, 5, 15, .3);
+}
+
+/* DIFFERENT TRAIL POSITIONS */
 .blood-drip span:nth-child(1) {
-    left: 12%;
-    height: 42px;
-    width: 8px;
-    animation-delay: -2s;
+    left: 8%;
+    height: 85px;
+    width: 4px;
+    animation-delay: -3s;
+    animation-duration: 17s;
 }
 
 .blood-drip span:nth-child(2) {
-    left: 27%;
-    height: 22px;
+    left: 22%;
+    height: 135px;
     width: 6px;
-    animation-delay: -6s;
+    animation-delay: -11s;
+    animation-duration: 21s;
 }
 
 .blood-drip span:nth-child(3) {
-    left: 43%;
-    height: 55px;
-    width: 10px;
-    animation-delay: -4s;
+    left: 39%;
+    height: 65px;
+    width: 4px;
+    animation-delay: -6s;
+    animation-duration: 15s;
 }
 
 .blood-drip span:nth-child(4) {
-    left: 61%;
-    height: 30px;
-    width: 7px;
-    animation-delay: -1s;
+    left: 56%;
+    height: 115px;
+    width: 5px;
+    animation-delay: -14s;
+    animation-duration: 19s;
 }
 
 .blood-drip span:nth-child(5) {
-    left: 78%;
-    height: 47px;
-    width: 9px;
-    animation-delay: -5s;
+    left: 73%;
+    height: 155px;
+    width: 6px;
+    animation-delay: -8s;
+    animation-duration: 23s;
 }
 
 .blood-drip span:nth-child(6) {
-    left: 92%;
-    height: 18px;
-    width: 6px;
-    animation-delay: -3s;
+    left: 91%;
+    height: 75px;
+    width: 4px;
+    animation-delay: -5s;
+    animation-duration: 16s;
 }
 
-/* SLOW VISCOUS DRIPPING */
-@keyframes blood-fall {
-    0%, 15% {
-        transform: scaleY(.15);
+/* SLOW CREEPING DRIPS */
+@keyframes blood-trail {
+    0% {
+        transform: translateY(0) scaleY(.2);
         opacity: 0;
     }
 
-    25% {
-        transform: scaleY(1);
+    8% {
         opacity: .9;
-    }
-
-    55% {
-        transform: scaleY(1.05);
-        opacity: 1;
+        transform: translateY(0) scaleY(1);
     }
 
     75% {
-        transform: scaleY(.85);
-        opacity: .7;
+        opacity: .85;
     }
 
     100% {
-        transform: scaleY(.2);
+        transform: translateY(500px) scaleY(1);
         opacity: 0;
     }
 }
