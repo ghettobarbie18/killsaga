@@ -41,73 +41,138 @@
 );
 }
 
-/* SUBTLE FIRE EMBERS */
-.embers {
+/* BACKGROUND LIGHTNING */
+.text-box {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 20px;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+/* LIGHTNING LAYER */
+.lightning {
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
     overflow: hidden;
+    opacity: 0;
+    animation: lightning-flash 9s infinite;
 }
 
-.embers::before,
-.embers::after {
+/* MAIN LIGHTNING STRIKE */
+.lightning::before {
     content: "";
     position: absolute;
-    bottom: -10px;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: -10%;
+    left: 65%;
+    width: 3px;
+    height: 115%;
 
-    background-image:
-        radial-gradient(circle, rgba(210, 48, 24, .65) 1px, transparent 1.8px),
-        radial-gradient(circle, rgba(255, 105, 55, .5) .8px, transparent 1.5px),
-        radial-gradient(circle, rgba(130, 20, 12, .55) 1px, transparent 2px),
-        radial-gradient(circle, rgba(235, 75, 35, .45) .7px, transparent 1.5px);
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(220, 235, 160, .95) 15%,
+        rgba(145, 175, 95, .9) 35%,
+        rgba(195, 215, 135, .8) 55%,
+        transparent 85%
+    );
 
-    background-size:
-        113px 127px,
-        157px 173px,
-        191px 149px,
-        137px 187px;
+    clip-path: polygon(
+        55% 0,
+        100% 15%,
+        35% 29%,
+        90% 42%,
+        15% 57%,
+        70% 70%,
+        0 87%,
+        45% 100%,
+        35% 85%,
+        55% 68%,
+        20% 53%,
+        65% 39%,
+        15% 25%,
+        65% 13%
+    );
 
-    background-position:
-        12px 30px,
-        65px 90px,
-        110px 15px,
-        35px 120px;
-
-    animation: subtle-embers 11s linear infinite;
-    opacity: 0;
+    filter:
+        drop-shadow(0 0 3px #c4d68c)
+        drop-shadow(0 0 8px rgba(155, 190, 95, .8))
+        drop-shadow(0 0 18px rgba(125, 155, 75, .5));
 }
 
-.embers::after {
-    animation-duration: 15s;
-    animation-delay: -7s;
-    filter: blur(.5px);
+/* SECONDARY BRANCHES */
+.lightning::after {
+    content: "";
+    position: absolute;
+    top: 10%;
+    left: 64%;
+    width: 100px;
+    height: 70%;
+    background: linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(190, 215, 135, .85) 36%,
+        rgba(190, 215, 135, .7) 37%,
+        transparent 39%
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 25%,
+        35% 40%,
+        75% 65%,
+        20% 100%,
+        30% 65%,
+        0 45%,
+        55% 28%
+    );
+
+    filter: drop-shadow(0 0 7px rgba(180, 210, 125, .8));
 }
 
-@keyframes subtle-embers {
-    0% {
-        transform: translate3d(0, 15px, 0);
+/* IRREGULAR LIGHTNING FLASHES */
+@keyframes lightning-flash {
+    0%, 8%, 9%, 10%, 32%, 33%, 34%, 68%, 69%, 70%, 100% {
         opacity: 0;
     }
 
-    15% {
-        opacity: .35;
+    8.5% {
+        opacity: .9;
     }
 
-    40% {
-        opacity: .55;
+    9.5% {
+        opacity: .15;
     }
 
-    65% {
+    10.5% {
+        opacity: .8;
+    }
+
+    32.5% {
+        opacity: 1;
+    }
+
+    33.5% {
+        opacity: .1;
+    }
+
+    34.5% {
+        opacity: .85;
+    }
+
+    68.5% {
+        opacity: .95;
+    }
+
+    69.5% {
         opacity: .2;
     }
 
-    100% {
-        transform: translate3d(8px, -130px, 0);
-        opacity: 0;
+    70.5% {
+        opacity: .8;
     }
 }
 
