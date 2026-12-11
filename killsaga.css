@@ -41,150 +41,97 @@
 );
 }
 
-/* PULSATING CRACKS */
-.cracks {
+/* DRIFTING SMOKE */
+.smoke {
     position: absolute;
-    inset: 0;
+    inset: -20%;
     z-index: -1;
     pointer-events: none;
     overflow: hidden;
-    opacity: .8;
+    opacity: .7;
 }
 
-/* MAIN FRACTURED VEINS */
-.cracks::before {
-    content: "";
-    position: absolute;
-    inset: -20%;
-
-    background:
-        linear-gradient(115deg,
-            transparent 48.5%,
-            rgba(145, 170, 85, .05) 49%,
-            rgba(175, 200, 115, .8) 49.2%,
-            rgba(210, 225, 155, .95) 49.4%,
-            rgba(115, 145, 65, .65) 49.7%,
-            transparent 50.2%
-        ),
-        linear-gradient(35deg,
-            transparent 63%,
-            rgba(140, 165, 80, .6) 63.2%,
-            rgba(195, 215, 130, .9) 63.4%,
-            transparent 63.8%
-        ),
-        linear-gradient(155deg,
-            transparent 29%,
-            rgba(145, 170, 85, .7) 29.2%,
-            rgba(195, 215, 130, .9) 29.4%,
-            transparent 29.8%
-        ),
-        linear-gradient(75deg,
-            transparent 77%,
-            rgba(135, 160, 75, .7) 77.2%,
-            rgba(195, 215, 130, .85) 77.4%,
-            transparent 77.8%
-        );
-
-    background-size:
-        100% 100%,
-        100% 100%,
-        100% 100%,
-        100% 100%;
-
-    filter:
-        drop-shadow(0 0 3px rgba(155, 185, 90, .8))
-        drop-shadow(0 0 8px rgba(115, 145, 65, .5));
-
-    animation: crack-pulse 5s ease-in-out infinite;
-}
-
-/* SECONDARY FRACTURES */
-.cracks::after {
+/* FIRST LAYER OF SMOKE */
+.smoke::before {
     content: "";
     position: absolute;
     inset: 0;
 
     background:
-        linear-gradient(145deg,
-            transparent 35%,
-            rgba(180, 205, 115, .75) 35.2%,
-            transparent 35.6%
-        ),
-        linear-gradient(25deg,
-            transparent 55%,
-            rgba(155, 185, 95, .8) 55.2%,
-            transparent 55.5%
-        ),
-        linear-gradient(170deg,
-            transparent 72%,
-            rgba(195, 215, 135, .65) 72.2%,
-            transparent 72.5%
-        );
+        radial-gradient(ellipse at 20% 80%,
+            rgba(105, 125, 70, .28),
+            transparent 45%),
+        radial-gradient(ellipse at 75% 65%,
+            rgba(75, 100, 55, .3),
+            transparent 48%),
+        radial-gradient(ellipse at 45% 35%,
+            rgba(145, 160, 105, .16),
+            transparent 50%),
+        radial-gradient(ellipse at 90% 20%,
+            rgba(90, 115, 65, .22),
+            transparent 42%);
 
-    filter: drop-shadow(0 0 5px rgba(145, 175, 85, .8));
-
-    animation: crack-flicker 7s ease-in-out infinite;
+    filter: blur(22px);
+    animation: smoke-drift 18s ease-in-out infinite alternate;
 }
 
-/* SLOW PULSING ENERGY */
-@keyframes crack-pulse {
-    0%, 100% {
-        opacity: .12;
-        filter: drop-shadow(0 0 2px rgba(125, 150, 70, .3));
+/* SECOND LAYER - WISPY SMOKE */
+.smoke::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(ellipse at 15% 55%,
+            rgba(150, 165, 115, .2),
+            transparent 35%),
+        radial-gradient(ellipse at 65% 85%,
+            rgba(85, 110, 60, .3),
+            transparent 40%),
+        radial-gradient(ellipse at 80% 35%,
+            rgba(120, 140, 85, .2),
+            transparent 38%),
+        radial-gradient(ellipse at 35% 15%,
+            rgba(95, 120, 70, .22),
+            transparent 45%);
+
+    filter: blur(30px);
+    animation: smoke-flow 24s ease-in-out infinite alternate;
+}
+
+/* SLOW SMOKE MOVEMENT */
+@keyframes smoke-drift {
+    0% {
+        transform: translate(-5%, 4%) scale(1);
+        opacity: .3;
     }
 
-    25% {
-        opacity: .65;
+    50% {
+        transform: translate(4%, -3%) scale(1.12);
+        opacity: .75;
     }
 
-    45% {
-        opacity: .25;
-    }
-
-    65% {
-        opacity: .9;
-        filter:
-            drop-shadow(0 0 5px rgba(170, 200, 105, .9))
-            drop-shadow(0 0 14px rgba(115, 145, 65, .6));
-    }
-
-    80% {
-        opacity: .4;
+    100% {
+        transform: translate(-2%, -7%) scale(1.2);
+        opacity: .45;
     }
 }
 
-/* RANDOMIZED-LOOKING FLICKER */
-@keyframes crack-flicker {
-    0%, 100% {
-        opacity: .05;
-    }
-
-    20% {
-        opacity: .5;
-    }
-
-    23% {
-        opacity: .12;
-    }
-
-    26% {
-        opacity: .8;
-    }
-
-    30% {
+/* SECONDARY SMOKE MOVEMENT */
+@keyframes smoke-flow {
+    0% {
+        transform: translate(5%, 6%) scale(1.1);
         opacity: .2;
     }
 
-    55% {
+    50% {
+        transform: translate(-4%, -2%) scale(1);
         opacity: .65;
     }
 
-    58% {
-        opacity: .08;
-    }
-
-    62% {
-        opacity: .55;
+    100% {
+        transform: translate(3%, -8%) scale(1.15);
+        opacity: .35;
     }
 }
 
