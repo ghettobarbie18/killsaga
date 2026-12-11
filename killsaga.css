@@ -291,37 +291,3 @@
     display: block;
     clear: both;
 }
-
-.text-box:has(.lightning) {
-    animation: electric-glow 9s infinite;
-}
-
-@keyframes electric-glow {
-    0%, 8%, 11%, 32%, 35%, 68%, 71%, 100% {
-        background-color: transparent;
-    }
-
-    9% {
-        background-color: rgba(125, 150, 75, .09);
-    }
-
-    10% {
-        background-color: rgba(160, 180, 105, .04);
-    }
-
-    33% {
-        background-color: rgba(145, 170, 90, .11);
-    }
-
-    34% {
-        background-color: rgba(125, 150, 75, .03);
-    }
-
-    69% {
-        background-color: rgba(145, 170, 90, .08);
-    }
-
-    70% {
-        background-color: rgba(125, 150, 75, .03);
-    }
-}
